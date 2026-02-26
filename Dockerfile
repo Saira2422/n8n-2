@@ -1,10 +1,9 @@
 FROM n8nio/n8n:latest
 
-# Port 5678 define karein
+# Port setup
 ENV N8N_PORT=5678
-
-# Debian based images mein tzdata pehle se hota hai ya uski zarurat nahi hoti
-# Hum seedha n8n start karenge
 EXPOSE 5678
 
-CMD ["n8n", "start"]
+# Full path use karenge taake "not found" ka error na aaye
+ENTRYPOINT ["n8n"]
+CMD ["start"]
