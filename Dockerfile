@@ -1,9 +1,9 @@
-FROM n8nio/n8n:latest
+# n8n ka wo version jo MySQL support karta hai
+FROM n8nio/n8n:0.233.1
 
-# Port setup
+USER root
 ENV N8N_PORT=5678
 EXPOSE 5678
 
-# Full path use karenge taake "not found" ka error na aaye
-ENTRYPOINT ["n8n"]
-CMD ["start"]
+# Is version mein n8n ka path ye hota hai
+CMD ["n8n", "start"]
